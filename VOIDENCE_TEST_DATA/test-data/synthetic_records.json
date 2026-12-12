@@ -1,0 +1,101 @@
+[
+  {
+    "record_id": "SYN-REC-001",
+    "user_id": "SYN-USR-8921",
+    "category": "Customer Support Query",
+    "content": "User requested balance transfer instructions for account ending in 4192. Referenced previous inquiry #44921.",
+    "sensitivity_level": "CONFIDENTIAL",
+    "target_layers": ["POSTGRES_PRIMARY", "CHROMADB_VECTORS", "CACHE_FAST_LOOKUP"],
+    "created_at": "2026-11-10T08:30:00Z",
+    "metadata": {
+      "embedding_model": "text-embedding-3-small",
+      "vector_dimension": 1536,
+      "collection_name": "support_transcripts",
+      "cache_ttl_seconds": 86400
+    },
+    "expected_deletion_behavior": {
+      "postgres": "Hard delete intended",
+      "chromadb": "Residual vulnerability common without explicit vector purge",
+      "cache": "Key expiration pending"
+    }
+  },
+  {
+    "record_id": "SYN-REC-002",
+    "user_id": "SYN-USR-7344",
+    "category": "Medical Intake Note",
+    "content": "Patient reports mild seasonal allergy symptoms. Recommended over-the-counter antihistamine regimen.",
+    "sensitivity_level": "RESTRICTED",
+    "target_layers": ["POSTGRES_PRIMARY", "CHROMADB_VECTORS"],
+    "created_at": "2026-11-11T14:15:00Z",
+    "metadata": {
+      "embedding_model": "text-embedding-3-small",
+      "vector_dimension": 1536,
+      "collection_name": "clinical_notes",
+      "cache_ttl_seconds": 0
+    },
+    "expected_deletion_behavior": {
+      "postgres": "Soft delete flag often used in legacy clinical systems",
+      "chromadb": "Vector index persists unless document id is explicitly unlinked",
+      "cache": "Not cached"
+    }
+  },
+  {
+    "record_id": "SYN-REC-003",
+    "user_id": "SYN-USR-9904",
+    "category": "Authentication Telemetry",
+    "content": "Session login token refresh from IP 192.0.2.45 via user-agent Mozilla/5.0 (Security Audit Test Client).",
+    "sensitivity_level": "INTERNAL",
+    "target_layers": ["POSTGRES_PRIMARY", "CACHE_FAST_LOOKUP"],
+    "created_at": "2026-11-12T09:00:00Z",
+    "metadata": {
+      "session_id": "sess_9a8f27c3e1b40d6e",
+      "cache_ttl_seconds": 3600
+    },
+    "expected_deletion_behavior": {
+      "postgres": "Cascade deleted on user account closure",
+      "chromadb": "Not vectorized",
+      "cache": "Persists until TTL expires"
+    }
+  },
+  {
+    "record_id": "SYN-REC-004",
+    "user_id": "SYN-USR-1042",
+    "category": "Financial Advisory Prompt",
+    "content": "Portfolio optimization query regarding asset allocation between municipal bonds and index funds.",
+    "sensitivity_level": "CONFIDENTIAL",
+    "target_layers": ["POSTGRES_PRIMARY", "CHROMADB_VECTORS", "SNAPSHOT_REPLICA"],
+    "created_at": "2026-11-14T11:45:00Z",
+    "metadata": {
+      "embedding_model": "text-embedding-3-small",
+      "vector_dimension": 1536,
+      "collection_name": "financial_advisory",
+      "snapshot_id": "snap-20261114-01"
+    },
+    "expected_deletion_behavior": {
+      "postgres": "Deleted upon request",
+      "chromadb": "Vector purge executed",
+      "snapshot": "Resurrection risk when snapshot is restored or read replica catches up"
+    }
+  },
+  {
+    "record_id": "SYN-REC-005",
+    "user_id": "SYN-USR-3321",
+    "category": "Candidate Resume Summary",
+    "content": "Senior backend developer candidate summary with 8 years of Python experience, expertise in distributed tracing.",
+    "sensitivity_level": "INTERNAL",
+    "target_layers": ["POSTGRES_PRIMARY", "CHROMADB_VECTORS", "CACHE_FAST_LOOKUP", "SNAPSHOT_REPLICA"],
+    "created_at": "2026-11-15T16:20:00Z",
+    "metadata": {
+      "embedding_model": "text-embedding-3-small",
+      "vector_dimension": 1536,
+      "collection_name": "recruiting_profiles",
+      "cache_ttl_seconds": 14400
+    },
+    "expected_deletion_behavior": {
+      "postgres": "Deleted",
+      "chromadb": "Deleted",
+      "cache": "Residual present until cache flush",
+      "snapshot": "Subject to resurrection audit test"
+    }
+  }
+]
